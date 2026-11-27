@@ -1,13 +1,15 @@
 #%%[markdown]
-# # Made4Wind base case FOWT RAFT model
+# # MADE4WIND FOWT `RAFT` MODEL CREATION AND VERIFICATION
 #
-# info: example script for running RAFT with second-order loads computed internally with the slender-body approximation based on Rainey's equation
-# (copy of oc4semi-WAMIT_Coefs.py)
+# INFO: example script for running RAFT with second-order loads computed internally with the slender-body approximation based on Rainey's equation
+# (copy of `oc4semi-WAMIT_Coefs.py`)
 #
 # NOTE: Calibration process for the platform:
-# 1. define overall geometry of the platform and mooring, except platform ballast (l_fill)
-# 2. match CG: tune l_fill ballast
-# 3. match mass and inertia: copy difference from acciona's and use point_inertia 
+# 1. define overall geometry of the platform and mooring.
+# 2. make sure the WPA is the same, AND use correct `hydroPath`.
+# 3. match static props: platform mass, then inertia (copy difference from acciona's and use `point_inertia`).
+# 4. match CG: copy-paste trial and error until inshaAllah same.
+# 5. match tendon tensions and RBMs: fine tune unstretched length slightly to match
 
 #%%
 import numpy as np
@@ -20,12 +22,48 @@ import os.path as path
 
 #%%
 # pre-processing: equivalent area (water-plane) of the TLP hull
-overall_width = 48.5        # between each parallel hull sides
-side_length = 33.34         # between porches (for mooring line attachment)
+
+designs = {
+    "UN-basecase":{
+        "wt_file":          "M4W-UN-GA-DWG-002",
+        "overall_width":    48.5,
+        "side_length":      33.34
+    },
+    "UN-optimized":{
+        "wt_file":          "M4W-UN-OP-GA-DWG-003",
+        "overall_width":    45.5,
+        "side_length":      30.34
+    },
+
+    "CA-basecase":{
+        "wt_file":          "M4W-CA-GA-DWG-002",
+        "overall_width":    40.0,
+        "side_length":      24.84
+    },
+    "CA-optimized":{
+        "wt_file":          "M4W-CA-OP-GA-DWG-002",
+        "overall_width":    38.0,
+        "side_length":      22.84
+    }
+}
+
+analyse_design = "CA-basecase" # NOTE: USER DEFINED
+
+props_of_design = designs[analyse_design]
+
+# ---- Calc. equivalent hull side length for same WPA
+overall_width = float( props_of_design["overall_width"] )
+# between each parallel hull sides
+
+side_length = float( props_of_design["side_length"] )
+# between porches (for mooring line attachment)
+
+# calc.
 porch_equi_tri_len = (overall_width-side_length)/2
 wpa_equi = (overall_width**2) - 4*(0.5*porch_equi_tri_len**2)
 equi_sq_len = np.sqrt(wpa_equi)
 print(" Equivalent TLP hull side length for same WPA = ", equi_sq_len)
+# ----
 
 #%%
 # analysis flags
@@ -42,12 +80,14 @@ elif flag_m4w_wt: str_case = 'weis'
 else: str_case = 'raft'
 
 # saved data in base_case_verification.csv
-df = pd.read_csv('base_case_verification.csv')
+name_df = analyse_design + '-verification.csv'
+
+df = pd.read_csv( name_df )
 
 #%%
 # read YAML file into model
 # open the design YAML file and parse it into a dictionary for passing to raft
-flNm = 'M4W-base_case-TLPwamit-mooringGeo'
+flNm = props_of_design["wt_file"] # (old) 'M4W-base_case-TLPwamit-mooringGeo'
 current_dir = os.path.dirname(os.path.abspath(__file__))
 flPath = path.join(current_dir, flNm + '.yaml')
 
@@ -232,6 +272,6 @@ for i in range(len(df)):
     # calc error
     df.loc[i, f'error_{str_case}'] = np.linalg.norm(Vacciona-Vraft)/np.linalg.norm(Vacciona) * 100
 # -- save df
-if flag_save_csv: df.to_csv('base_case_verification.csv', index=False)
+if flag_save_csv: df.to_csv(name_df, index=False)
 
 # %%
