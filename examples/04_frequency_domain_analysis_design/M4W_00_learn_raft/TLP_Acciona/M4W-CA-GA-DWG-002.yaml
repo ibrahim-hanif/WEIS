@@ -1,5 +1,5 @@
 type: input file for RAFT
-name: M4W 15 MW turbine with proxy Acciona concrete-steel TLP (base case Utsira)
+name: M4W 15 MW turbine with proxy Acciona concrete-steel TLP (base case Calabria)
 comments: This is a quick example that includes potential flow BEM hydrodynamics with PyHAMS and different wave headings.
 
 
@@ -10,7 +10,7 @@ settings:                   # global Settings #(v) TODO
     nIter        :   4      # sets how many iterations to perform in Model.solveDynamics()
     
 site: #(v) DONE
-    water_depth : 265        # [m]      uniform water depth
+    water_depth : 350        # [m]      uniform water depth
     rho_water   : 1025.0     # [kg/m^3] water density
     rho_air     : 1.225      # [kg/m^3] air density
     mu_air      : 1.81e-05   #          air dynamic viscosity
@@ -1106,7 +1106,7 @@ platform: #(v) DONE
     dz_BEM       : 3.0    #  [m]   axial discretization panel length target for BEM analysis
     da_BEM       : 2.0    #  [m]   azimuthal discretization panel length target for BEM analysis
     potModMaster : 3      # [int] master switch for potMod variables; 0=keeps all member potMod vars the same, 1=turns all potMod vars to False (no HAMS), 2=turns all potMod vars to True (no strip)
-    hydroPath    : 'M:/Vasudev_Gupta/Data/m4w_TLPhydro_UN/M4W_TLP_UN'      # path to the hydrodynamic data file for the platform (v) orig: './examples/OC4semi-WAMIT_Coefs/marin_semi'
+    hydroPath    : 'M:/Vasudev_Gupta/Data/m4w_TLPhydro_CA/M4W_TLP_CA'      # path to the hydrodynamic data file for the platform (v) orig: './examples/OC4semi-WAMIT_Coefs/marin_semi'
     potFirstOrder: 1      # [int] 0=do not load pre-computed first-order coefficients, 1= load pre-computed first-order coefficients in WAMIT format (.1 and .3 files)    
     potSecOrder  : 2      # [int] master switch for computing second-order wave forces; 0=do not compute, 1=compute QTFs using slender body approximation, 2=read QTF file in WAMIT format (assuming .12d)
 
@@ -1124,9 +1124,9 @@ platform: #(v) DONE
         #   location          : [0, 0, -9.63] #
     # (v) below to match diff wrt `Inputs_Fast_Acciona_UN_V02` t2.3 UN baseline
         - type              : point_inertia
-          mass              : 13450754.52770045 # [kg]
-          moments_of_inertia: [2.50944742e9, 2.50944742e9, 2.26245282e9, 0, 0, 0] # Jxx, Jyy, Jzz, Jxy, Jxz, Jyz [kg*m^2]
-          location          : [0, 0, -10.2] #
+          mass              : 9105683.717900448 # [kg]
+          moments_of_inertia: [1.14334977e9, 1.14334977e9, 1.2157323e9, 0, 0, 0] # Jxx, Jyy, Jzz, Jxy, Jxz, Jyz [kg*m^2]
+          location          : [0, 0, -7.5866] #
 
     members: # list of all members
 
@@ -1153,7 +1153,7 @@ platform: #(v) DONE
         
       - name      :  proxy_hull              # [-]    an identifier (no longer has to be number)       
         type      :  rigid                     # [-]    
-        rA        :  [0, 0, -24]              # [m]    end A coordinates
+        rA        :  [0, 0, -18.5]              # [m]    end A coordinates
         rB        :  [0, 0, 2]                # [m]    and B coordinates
         # heading   :  [0, 90, 180, 270]           # [deg]  heading rotation of column about z axis (for repeated members)
         shape     :  rect                      # [-]    circular or rectangular (v) TODO: for porches, filet corners! how to model? rect for now
@@ -1161,7 +1161,7 @@ platform: #(v) DONE
         potMod    :  False                      # [bool] Whether to model the member with potential flow (BEM model) plus viscous drag or purely strip theory
         # --- outer shell including hydro---
         stations  :  [0.0, 1.0]                  # [-]    location of stations along axis. Will be normalized such that start value maps to rA and end value to rB
-        d         :  [47.3,47.3]              # [m]    diameters if circular or side lengths if rectangular (can be pairs)
+        d         :  [38.5369,38.5369]              # [m]    diameters if circular or side lengths if rectangular (can be pairs)
         t         :  [1.0, 1.0]                      # [m]    wall thicknesses (scalar or list of same length as stations) (v) TODO: what should the thickness be?
         Cd        :  0.6                       # [-]    transverse drag coefficient       (optional, scalar or list of same length as stations) (v) ---- TODO default used here ----
         Ca        :  0.93                      # [-]    transverse added mass coefficient (optional, scalar or list of same length as stations)
@@ -1176,81 +1176,81 @@ platform: #(v) DONE
 
 
 mooring: # DONE: copied from `VoltunUS-S_example.yaml` and `Inputs_Fast_Acciona_UN_V02` (t2.3, final base case, utsira)
-    water_depth: 265                                  # [m]       uniform water depth
+    water_depth: 350                                  # [m]       uniform water depth
     # tol        : 0.05                                 # Optional, tolerance for the equilibrium solver of the mooring system
     points:
       # fairleads definition
       - name: 1_fair
         type: vessel
-        location: [ 23.30,  20.77,  2.0 ]
+        location: [ 19.05, 16.51,  2.0 ]
 
       - name: 2_fair
         type: vessel
-        location: [ 20.77,  23.30,  2.0 ]
+        location: [ 16.51, 19.05,  2.0 ]
 
       - name: 3_fair
         type: vessel
-        location: [-20.77,  23.30,  2.0 ]
+        location: [-16.51, 19.05,  2.0 ]
 
       - name: 4_fair
         type: vessel
-        location: [-23.30,  20.77,  2.0 ]
+        location: [-19.05, 16.51,  2.0 ]
 
       - name: 5_fair
         type: vessel
-        location: [-23.30, -20.77,  2.0 ]
+        location: [-19.05, -16.51,  2.0 ]
 
       - name: 6_fair
         type: vessel
-        location: [-20.77, -23.30,  2.0 ]
+        location: [-16.51, -19.05,  2.0 ]
 
       - name: 7_fair
         type: vessel
-        location: [ 20.77, -23.30,  2.0 ]
+        location: [ 16.51, -19.05,  2.0 ]
 
       - name: 8_fair
         type: vessel
-        location: [ 23.30, -20.77,  2.0 ]
+        location: [ 19.05, -16.51,  2.0 ]
 
       # anchors definition
       - name: 1_anchor
         type: fixed
-        location: [ 23.30,  20.77, -265.0 ]
+        location: [ 19.05, 16.51, -350.0 ]
         # anchor_type: suction_can
 
       - name: 2_anchor
         type: fixed
-        location: [ 20.77,  23.30, -265.0 ]
+        location: [ 16.51, 19.05, -350.0 ]
         # anchor_type: suction_can
 
       - name: 3_anchor
         type: fixed
-        location: [-20.77,  23.30, -265.0 ]
+        location: [-16.51, 19.05, -350.0 ]
         # anchor_type: suction_can
 
       - name: 4_anchor
         type: fixed
-        location: [-23.30,  20.77, -265.0 ]
+        location: [-19.05, 16.51, -350.0 ]
         # anchor_type: suction_can
 
       - name: 5_anchor
         type: fixed
-        location: [-23.30, -20.77, -265.0 ]
+        location: [-19.05, -16.51, -350.0 ]
         # anchor_type: suction_can
 
       - name: 6_anchor
         type: fixed
-        location: [-20.77, -23.30, -265.0 ]
+        location: [-16.51, -19.05, -350.0 ]
         # anchor_type: suction_can
 
       - name: 7_anchor
         type: fixed
-        location: [ 20.77, -23.30, -265.0 ]
+        location: [ 16.51, -19.05, -350.0 ]
         # anchor_type: suction_can
 
       - name: 8_anchor
         type: fixed
-        location: [ 23.30, -20.77, -265.0 ]
+        location: [ 19.05, -16.51, -350.0 ]
         # anchor_type: suction_can
 
     lines:
@@ -1258,55 +1258,55 @@ mooring: # DONE: copied from `VoltunUS-S_example.yaml` and `Inputs_Fast_Acciona_
         endA: 1_fair
         endB: 1_anchor
         type: SteelTendon
-        length: 266.64 # unstreched length btw fairlead and anchor
+        length: 351.742 # unstreched length btw fairlead and anchor
 
       - name: tendon2
         endA: 2_fair
         endB: 2_anchor
         type: SteelTendon
-        length: 266.64
+        length: 351.742
 
       - name: tendon3
         endA: 3_fair
         endB: 3_anchor
         type: SteelTendon
-        length: 266.64
+        length: 351.742
 
       - name: tendon4
         endA: 4_fair
         endB: 4_anchor
         type: SteelTendon
-        length: 266.64
+        length: 351.742
 
       - name: tendon5
         endA: 5_fair
         endB: 5_anchor
         type: SteelTendon
-        length: 266.64
+        length: 351.742
 
       - name: tendon6
         endA: 6_fair
         endB: 6_anchor
         type: SteelTendon
-        length: 266.64
+        length: 351.742
 
       - name: tendon7
         endA: 7_fair
         endB: 7_anchor
         type: SteelTendon
-        length: 266.64
+        length: 351.742
 
       - name: tendon8
         endA: 8_fair
         endB: 8_anchor
         type: SteelTendon
-        length: 266.64
+        length: 351.742
 
     line_types:
       - name: SteelTendon # API 5L grade pipe X80
-        diameter: 0.51744       # nominal line diameter (m)
-        mass_density: 1650.7294  # Dry Line Linear Density (kg/m) = density * area -> (7850 * 210284*1e-6)
-        stiffness: 4.46E10     # Extensional stiffness (N) = E (modulus) * area -> (212e9 * 210284*1e-6)
+        diameter: 0.27474       # nominal line diameter (m)
+        mass_density: 465.38725  # Dry Line Linear Density (kg/m) = density * area -> (7850 * 210284*1e-6)
+        stiffness: 1.26E10     # Extensional stiffness (N) = E (modulus) * area -> (212e9 * 210284*1e-6)
         breaking_load: 131.4275E6 # min line break tension (N) = (min tensile str) * area -> (625*1e6 * 210284*1e-6)
         transverse_drag: 1.2    # Cdn (normal drag coeff)
         tangential_drag: 0.08   # Cdt (tangential drag coeff)
