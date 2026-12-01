@@ -1124,9 +1124,9 @@ platform: #(v) DONE
         #   location          : [0, 0, -9.63] #
     # (v) below to match diff wrt `Inputs_Fast_Acciona_UN_V02` t2.3 UN baseline
         - type              : point_inertia
-          mass              : 8908850.756500442 # [kg]
-          moments_of_inertia: [1.418e9, 1.418e9, 0.8637566e9, 0, 0, 0] # Jxx, Jyy, Jzz, Jxy, Jxz, Jyz [kg*m^2]
-          location          : [0, 0, -11.75] #
+          mass              : 11584820.620735932 # [kg]
+          moments_of_inertia: [2.3892e9, 2.3892e9, 2.366e9, 0, 0, 0] # Jxx, Jyy, Jzz, Jxy, Jxz, Jyz [kg*m^2]
+          location          : [0, 0, -11.035] #
 
     members: # list of all members
 
@@ -1145,7 +1145,7 @@ platform: #(v) DONE
         Ca        :  0.93                      # [-]    transverse added mass coefficient (optional, scalar or list of same length as stations)
         CdEnd     :  0.6                       # [-]    end axial drag coefficient        (optional, scalar or list of same length as stations)
         CaEnd     :  1.0                       # [-]    end axial added mass coefficient  (optional, scalar or list of same length as stations) (v) ----
-        rho_shell :  2481                      # [kg/m3] (v) C50 conv. concrete
+        rho_shell :  1930                      # [kg/m3] (v) LWAC concrete
         # --- handling of end caps or any internal structures if we need them --- (v) TODO default used here
         # cap_stations :  [ 0    ]               # [m]  location along member of any inner structures (in same scaling as set by 'stations')
         # cap_t        :  [ 0.001  ]             # [m]  thickness of any internal structures
@@ -1167,7 +1167,7 @@ platform: #(v) DONE
         Ca        :  0.93                      # [-]    transverse added mass coefficient (optional, scalar or list of same length as stations)
         CdEnd     :  1.0                       # [-]    end axial drag coefficient        (optional, scalar or list of same length as stations) 
         CaEnd     :  0.7 # value of 3.0 gives more heave response        # [-]    end axial added mass coefficient  (optional, scalar or list of same length as stations) (v) ----
-        rho_shell :  2481                      # [kg/m3] (v) C50 conv. concrete
+        rho_shell :  1930                      # [kg/m3] (v) LWAC concrete
         # --- ballast ---
         # ---- TODO: adjust / tune below until ( Mass, CG, 6x6 interia, hydrostatic restoring ) match the real TLP WAMIT data
         # ---- run model.analyseUnloaded() and compr printed RB props
