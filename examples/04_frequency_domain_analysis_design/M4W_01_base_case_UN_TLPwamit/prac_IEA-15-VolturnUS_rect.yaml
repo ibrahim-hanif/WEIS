@@ -1,6 +1,6 @@
 windIO_version: '2.0'
-name: IEA 15MW Offshore Reference Turbine, with taped chord tip design
-comments: copy of iea-15-240-volturnUS_S-rectangle; TODO- for m4w UN site?
+name: Made4Wind 15MW Offshore Turbine, with taped chord tip design
+comments: copy of M4W-UN-basecase.yaml, for legacy purposes
 assembly:
     turbine_class: I
     turbulence_class: C
