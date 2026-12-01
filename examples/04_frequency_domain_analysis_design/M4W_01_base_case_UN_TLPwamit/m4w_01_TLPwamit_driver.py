@@ -36,9 +36,11 @@ designs = [
     "CA-optimized"      # 3
 ]
 
-analyse_design = designs[ 2 ] # NOTE: USER DEFINED
+analyse_design = designs[ 3 ] # NOTE: USER DEFINED
 
 windio_yaml = "M4W-" + analyse_design + ".yaml"
+
+print(f"Analysing turbine: {analyse_design}")
 
 #%%
 ## File management
