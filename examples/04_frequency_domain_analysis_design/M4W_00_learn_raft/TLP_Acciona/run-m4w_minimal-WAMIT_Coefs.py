@@ -10,6 +10,9 @@
 # 3. match static props: platform mass, then inertia (copy difference from acciona's and use `point_inertia`).
 # 4. match CG: copy-paste trial and error until inshaAllah same.
 # 5. match tendon tensions and RBMs: fine tune unstretched length slightly to match
+#
+# `TODO`!
+# 1. 
 
 #%%
 import numpy as np
@@ -47,7 +50,7 @@ designs = {
     }
 }
 
-analyse_design = "CA-basecase" # NOTE: USER DEFINED
+analyse_design = "UN-optimized" # NOTE: USER DEFINED
 
 props_of_design = designs[analyse_design]
 
