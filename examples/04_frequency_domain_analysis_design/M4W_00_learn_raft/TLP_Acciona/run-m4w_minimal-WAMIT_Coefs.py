@@ -67,16 +67,16 @@ print(" Equivalent TLP hull side length for same WPA = ", equi_sq_len)
 
 #%%
 # analysis flags
-flag_flex_tower = False # False for rigid tower
+flag_flex_tower = False # TODO: change in raft wt yaml: `turbine\tower\type``
 
-flag_m4w_wt = False
+flag_weis_wt = False
 
 flag_save_csv = False
 
 flag_save_plot = False
 
 if flag_flex_tower: str_case = 'raft_flex_tower'
-elif flag_m4w_wt: str_case = 'weis'
+elif flag_weis_wt: str_case = 'weis'
 else: str_case = 'raft'
 
 # saved data in base_case_verification.csv
@@ -91,8 +91,11 @@ flNm = props_of_design["wt_file"] # (old) 'M4W-base_case-TLPwamit-mooringGeo'
 current_dir = os.path.dirname(os.path.abspath(__file__))
 flPath = path.join(current_dir, flNm + '.yaml')
 
-if flag_m4w_wt:
-    flPath = os.path.join(current_dir,"..","..","M4W_01_base_case_UN_TLPwamit","outputs","raft_designs","raft_design_0.yaml")
+if flag_weis_wt:
+    flPath = os.path.join(
+        current_dir,"..","..","M4W_01_base_case_UN_TLPwamit","outputs",
+        analyse_design,"raft_designs","raft_design_0.yaml"
+    )
 
 with open(flPath) as file:
     design = yaml.load(file, Loader=yaml.FullLoader)
