@@ -1,4 +1,7 @@
 #%%[markdown]
+#
+# PURPOSE: test `windIO` MADE4WIND turbines based on first `raft` models
+#
 # TODO:
 # 1. DONE: how to incl point_inertia (as in raft yaml)
 # 2. DONE: final weis geo yaml matching raft
@@ -20,38 +23,69 @@ TEST_RUN = False
 
 flag_GBO = False
 
-wt_m4w = False # turbine to analyse: True = m4w / False = iea15mw
+wt_m4w = False # NOTE: NOT USED; turbine to analyse: True = m4w / False = iea15mw
+
+#%%
+# MADE4WIND designs
+
+designs = [
+    "UN-basecase",      # 0
+    "UN-optimized",     # 1
+
+    "CA-basecase",      # 2
+    "CA-optimized"      # 3
+]
+
+analyse_design = designs[ 2 ] # NOTE: USER DEFINED
+
+windio_yaml = "M4W-" + analyse_design + ".yaml"
 
 #%%
 ## File management
 run_dir = os.path.dirname( os.path.abspath(__file__) )
 # -- geometry
-if wt_m4w: geo_input = "geometryOpt.yaml"
-else: geo_input = "prac_IEA-15-VolturnUS_rect.yaml"
+if wt_m4w:
+    geo_input = "geometryOpt.yaml"
+else:
+    geo_input = windio_yaml
+
 fname_wt_input = os.path.join(run_dir, geo_input)
+
 # -- modelling
-fname_modeling_options = os.path.join(run_dir, "modelOpts.yaml")
+if "UN" in analyse_design:
+    str_modelOpts = "modelOpts-UN.yaml"
+else:
+    str_modelOpts = "modelOpts-CA.yaml"
+
+fname_modeling_options = os.path.join(run_dir, str_modelOpts)
+
 # -- analysis
 if flag_GBO:
     fname_analysis_options = os.path.join(run_dir, "analysisOpt.yaml")
 else:
     fname_analysis_options = os.path.join(run_dir, "analysisNOopt.yaml")
 
+# overrides
+override_analysis = {}
+override_analysis["general"] = {}
+override_analysis["general"]["folder_output"] = "outputs/" + analyse_design
+
 #%%
 # run WEIS
-wt_opt, modeling_options, opt_options = weis_main(fname_wt_input, 
-                                                 fname_modeling_options, 
-                                                 fname_analysis_options,
-                                                 test_run=TEST_RUN
-                                                 )
+wt_opt, modeling_options, opt_options = weis_main(
+    fname_wt_input, 
+    fname_modeling_options, 
+    fname_analysis_options,
+    analysis_override=override_analysis,
+    test_run=TEST_RUN
+)
 
 # %%[markdown]
 # # Post-process
 #%%
 # directories
-dict_analy = load_yaml(fname_analysis_options)
-folder_results = dict_analy["general"]["folder_output"]
-csv_name = dict_analy["general"]["fname_output"] + ".csv"
+folder_results = opt_options["general"]["folder_output"]
+csv_name = opt_options["general"]["fname_output"] + ".csv"
 csv_file = os.path.join( run_dir, folder_results, csv_name )
 
 # plt.rcParams.update( plot_rcParams_update )
