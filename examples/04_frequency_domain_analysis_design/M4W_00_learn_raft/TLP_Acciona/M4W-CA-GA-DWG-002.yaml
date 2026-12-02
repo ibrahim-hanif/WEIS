@@ -1258,56 +1258,56 @@ mooring: # DONE: copied from `VoltunUS-S_example.yaml` and `Inputs_Fast_Acciona_
         endA: 1_fair
         endB: 1_anchor
         type: SteelTendon
-        length: 351.742 # unstreched length btw fairlead and anchor
+        length: 351.72 # unstreched length btw fairlead and anchor
 
       - name: tendon2
         endA: 2_fair
         endB: 2_anchor
         type: SteelTendon
-        length: 351.742
+        length: 351.72
 
       - name: tendon3
         endA: 3_fair
         endB: 3_anchor
         type: SteelTendon
-        length: 351.742
+        length: 351.72
 
       - name: tendon4
         endA: 4_fair
         endB: 4_anchor
         type: SteelTendon
-        length: 351.742
+        length: 351.72
 
       - name: tendon5
         endA: 5_fair
         endB: 5_anchor
         type: SteelTendon
-        length: 351.742
+        length: 351.72
 
       - name: tendon6
         endA: 6_fair
         endB: 6_anchor
         type: SteelTendon
-        length: 351.742
+        length: 351.72
 
       - name: tendon7
         endA: 7_fair
         endB: 7_anchor
         type: SteelTendon
-        length: 351.742
+        length: 351.72
 
       - name: tendon8
         endA: 8_fair
         endB: 8_anchor
         type: SteelTendon
-        length: 351.742
+        length: 351.72
 
     line_types:
       - name: SteelTendon # API 5L grade pipe X80
         diameter: 0.27474       # nominal line diameter (m)
-        mass_density: 465.38725  # Dry Line Linear Density (kg/m) = density * area -> (7850 * 210284*1e-6)
-        stiffness: 1.26E10     # Extensional stiffness (N) = E (modulus) * area -> (212e9 * 210284*1e-6)
-        breaking_load: 131.4275E6 # min line break tension (N) = (min tensile str) * area -> (625*1e6 * 210284*1e-6)
+        mass_density: 465.38725  # Dry Line Linear Density (kg/m) = density * area -> (7850 * 59285*1e-6)
+        stiffness: 1.256842E10     # Extensional stiffness (N) = E (modulus) * area -> (212e9 * 59285*1e-6)
+        breaking_load: 45.0566E6 # min line break tension (N) = (min tensile str) * area -> (760*1e6 * 59285*1e-6)
         transverse_drag: 1.2    # Cdn (normal drag coeff)
         tangential_drag: 0.08   # Cdt (tangential drag coeff)
         cost: 3.8
