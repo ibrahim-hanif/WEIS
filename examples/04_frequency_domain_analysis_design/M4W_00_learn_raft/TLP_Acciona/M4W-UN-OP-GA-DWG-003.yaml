@@ -1108,7 +1108,7 @@ platform: #(v) DONE
     potModMaster : 3      # [int] master switch for potMod variables; 0=keeps all member potMod vars the same, 1=turns all potMod vars to False (no HAMS), 2=turns all potMod vars to True (no strip)
     hydroPath    : 'M:/Vasudev_Gupta/Data/m4w_TLPhydro_UN_OP/WAMIT_5S'      # path to the hydrodynamic data file for the platform (v) TODO
     potFirstOrder: 1      # [int] 0=do not load pre-computed first-order coefficients, 1= load pre-computed first-order coefficients in WAMIT format (.1 and .3 files)    
-    potSecOrder  : 0      # [int] master switch for computing second-order wave forces; 0=do not compute, 1=compute QTFs using slender body approximation, 2=read QTF file in WAMIT format (assuming .12d)
+    potSecOrder  : 2      # [int] master switch for computing second-order wave forces; 0=do not compute, 1=compute QTFs using slender body approximation, 2=read QTF file in WAMIT format (assuming .12d)
 
     additional_effects: # let RAFT compute hydrostatics
     # # This is an optional input that allows the user to specify lumped mean loads or lumped inertia properties
