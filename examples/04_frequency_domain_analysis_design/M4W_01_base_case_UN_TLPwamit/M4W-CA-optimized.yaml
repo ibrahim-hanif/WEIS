@@ -871,42 +871,42 @@ components:
               node1: 1_anchor
               node2: 1_fair
               line_type: CFRPstrips
-              unstretched_length: 351.685
+              unstretched_length: 351.68
            -  name: tendon2
               node1: 2_anchor
               node2: 2_fair
               line_type: CFRPstrips
-              unstretched_length: 351.685
+              unstretched_length: 351.68
            -  name: tendon3
               node1: 3_anchor
               node2: 3_fair
               line_type: CFRPstrips
-              unstretched_length: 351.685
+              unstretched_length: 351.68
            -  name: tendon4
               node1: 4_anchor
               node2: 4_fair
               line_type: CFRPstrips
-              unstretched_length: 351.685
+              unstretched_length: 351.68
            -  name: tendon5
               node1: 5_anchor
               node2: 5_fair
               line_type: CFRPstrips
-              unstretched_length: 351.685
+              unstretched_length: 351.68
            -  name: tendon6
               node1: 6_anchor
               node2: 6_fair
               line_type: CFRPstrips
-              unstretched_length: 351.685
+              unstretched_length: 351.68
            -  name: tendon7
               node1: 7_anchor
               node2: 7_fair
               line_type: CFRPstrips
-              unstretched_length: 351.685
+              unstretched_length: 351.68
            -  name: tendon8
               node1: 8_anchor
               node2: 8_fair
               line_type: CFRPstrips
-              unstretched_length: 351.685
+              unstretched_length: 351.68
 
         line_types:
             - name: main # def. for testing
@@ -919,9 +919,9 @@ components:
             - name: CFRPstrips # API 5L grade pipe X80
               type: custom # TODO: what type of line is this? wire, chain, rope, etc
               diameter: 0.30245       # nominal line diameter (m)
-              mass_density: 112.074  # Dry Line Linear Density (kg/m) = density * area -> (7850 * 210284*1e-6)
-              stiffness: 1.08E10     # Extensional stiffness (N) = E (modulus) * area -> (212e9 * 210284*1e-6)
-              breaking_load: 131.4275E6 # min line break tension (N) = (min tensile str) * area -> (625*1e6 * 210284*1e-6)
+              mass_density: 112.07508  # Dry Line Linear Density (kg/m) = density * area -> (1560 * 71843*1e-6)
+              stiffness: 1.077645E10     # Extensional stiffness (N) = E (modulus) * area -> (150e9 * 71843*1e-6)
+              breaking_load: 129.3174E6 # min line break tension (N) = (min tensile str) * area -> (1800*1e6 * 71843*1e-6)
               cost: 3.8
               transverse_drag: 1.2    # Cdn (normal drag coeff)
               tangential_drag: 0.08   # Cdt (tangential drag coeff)
