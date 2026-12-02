@@ -1,0 +1,7 @@
+data,UN-basecase,UN-optimized,CA-basecase,CA-optimized
+raft_wt_file,M4W-UN-GA-DWG-002,M4W-UN-OP-GA-DWG-003,M4W-CA-GA-DWG-002,M4W-CA-OP-GA-DWG-002
+overall_width,48.5,45.5,40.0,38.0
+side_length,33.34,30.34,24.84,22.84
+tendon_diameter_m,0.51744,0.343,0.27474,0.30245
+tendon_csa_mm2,210284,92400,59285,71843
+raft_platform_hydroPath,M:/Vasudev_Gupta/Data/m4w_TLPhydro_UN/M4W_TLP_UN,M:/Vasudev_Gupta/Data/m4w_TLPhydro_UN_OP/WAMIT_5S,M:/Vasudev_Gupta/Data/m4w_TLPhydro_CA/M4W_TLP_CA,M:/Vasudev_Gupta/Data/m4w_TLPhydro_CA_OP/WAMIT_5S
