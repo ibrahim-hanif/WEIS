@@ -919,9 +919,9 @@ components:
             - name: CFRPstrips # API 5L grade pipe X80
               type: custom # TODO: what type of line is this? wire, chain, rope, etc
               diameter: 0.343       # nominal line diameter (m)
-              mass_density: 144.144  # Dry Line Linear Density (kg/m) = density * area -> (7850 * 210284*1e-6)
-              stiffness: 1.39E10     # Extensional stiffness (N) = E (modulus) * area -> (212e9 * 210284*1e-6)
-              breaking_load: 131.4275E6 # min line break tension (N) = (min tensile str) * area -> (625*1e6 * 210284*1e-6)
+              mass_density: 144.144  # Dry Line Linear Density (kg/m) = density * area -> (1560 * 92400*1e-6)
+              stiffness: 1.386E10     # Extensional stiffness (N) = E (modulus) * area -> (150e9 * 92400*1e-6)
+              breaking_load: 166.32E6 # min line break tension (N) = (min tensile str) * area -> (1800*1e6 * 92400*1e-6)
               cost: 3.8
               transverse_drag: 1.2    # Cdn (normal drag coeff)
               tangential_drag: 0.08   # Cdt (tangential drag coeff)

@@ -1106,9 +1106,9 @@ platform: #(v) DONE
     dz_BEM       : 3.0    #  [m]   axial discretization panel length target for BEM analysis
     da_BEM       : 2.0    #  [m]   azimuthal discretization panel length target for BEM analysis
     potModMaster : 3      # [int] master switch for potMod variables; 0=keeps all member potMod vars the same, 1=turns all potMod vars to False (no HAMS), 2=turns all potMod vars to True (no strip)
-    hydroPath    : 'M:/Vasudev_Gupta/Data/m4w_TLPhydro_UN/M4W_TLP_UN'      # path to the hydrodynamic data file for the platform (v) TODO
+    hydroPath    : 'M:/Vasudev_Gupta/Data/m4w_TLPhydro_UN_OP/WAMIT_5S'      # path to the hydrodynamic data file for the platform (v) TODO
     potFirstOrder: 1      # [int] 0=do not load pre-computed first-order coefficients, 1= load pre-computed first-order coefficients in WAMIT format (.1 and .3 files)    
-    potSecOrder  : 2      # [int] master switch for computing second-order wave forces; 0=do not compute, 1=compute QTFs using slender body approximation, 2=read QTF file in WAMIT format (assuming .12d)
+    potSecOrder  : 0      # [int] master switch for computing second-order wave forces; 0=do not compute, 1=compute QTFs using slender body approximation, 2=read QTF file in WAMIT format (assuming .12d)
 
     additional_effects: # let RAFT compute hydrostatics
     # # This is an optional input that allows the user to specify lumped mean loads or lumped inertia properties
@@ -1305,9 +1305,9 @@ mooring: # DONE: copied from `VoltunUS-S_example.yaml` and `Inputs_Fast_Acciona_
     line_types:
       - name: CFRPstrips # API 5L grade pipe X80
         diameter: 0.343       # nominal line diameter (m)
-        mass_density: 144.144  # Dry Line Linear Density (kg/m) = density * area -> (7850 * 210284*1e-6)
-        stiffness: 1.39E10     # Extensional stiffness (N) = E (modulus) * area -> (212e9 * 210284*1e-6)
-        breaking_load: 131.4275E6 # min line break tension (N) = (min tensile str) * area -> (625*1e6 * 210284*1e-6)
+        mass_density: 144.144  # Dry Line Linear Density (kg/m) = density * area -> (1560 * 92400*1e-6)
+        stiffness: 1.386E10     # Extensional stiffness (N) = E (modulus) * area -> (150e9 * 92400*1e-6)
+        breaking_load: 166.32E6 # min line break tension (N) = (min tensile str) * area -> (1800*1e6 * 92400*1e-6)
         transverse_drag: 1.2    # Cdn (normal drag coeff)
         tangential_drag: 0.08   # Cdt (tangential drag coeff)
         cost: 3.8
