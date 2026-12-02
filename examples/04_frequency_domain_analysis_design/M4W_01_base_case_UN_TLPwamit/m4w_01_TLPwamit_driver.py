@@ -13,6 +13,7 @@ from weis import weis_main
 from wisdem.inputs.validation import load_yaml
 
 import matplotlib.pyplot as plt
+import pandas as pd
 
 from Drive4Wind.post_processing.color_schemes import plot_rcParams_update, loc_clr_scheme_m4w, read_color_scheme
 clrs_m4w = read_color_scheme( loc_clr_scheme_m4w )
@@ -36,7 +37,7 @@ designs = [
     "CA-optimized"      # 3
 ]
 
-analyse_design = designs[ 3 ] # NOTE: USER DEFINED
+analyse_design = designs[ 1 ] # NOTE: USER DEFINED
 
 windio_yaml = "M4W-" + analyse_design + ".yaml"
 
@@ -68,9 +69,30 @@ else:
     fname_analysis_options = os.path.join(run_dir, "analysisNOopt.yaml")
 
 # overrides
+# -- all designs
+all_designs_data_csv = pd.read_csv(
+    os.path.join(
+        run_dir, "..", "M4W_00_learn_raft","TLP_Acciona",
+        "M4W-WT-designs-data.csv"
+    ),
+)
+this_design_data_dict = dict(
+    zip(
+        all_designs_data_csv["data"],
+        all_designs_data_csv[analyse_design]
+    )
+)
+
+# -- analysis
 override_analysis = {}
 override_analysis["general"] = {}
 override_analysis["general"]["folder_output"] = "outputs/" + analyse_design
+
+# -- modeling
+override_modeling = {}
+override_modeling["General"] = {}
+override_modeling["General"]["potential_flow_modeling"] = {}
+override_modeling["General"]["potential_flow_modeling"]["bem_file_base"] = this_design_data_dict["raft_platform_hydroPath"]
 
 #%%
 # run WEIS
@@ -79,6 +101,7 @@ wt_opt, modeling_options, opt_options = weis_main(
     fname_modeling_options, 
     fname_analysis_options,
     analysis_override=override_analysis,
+    modeling_override=override_modeling,
     test_run=TEST_RUN
 )
 

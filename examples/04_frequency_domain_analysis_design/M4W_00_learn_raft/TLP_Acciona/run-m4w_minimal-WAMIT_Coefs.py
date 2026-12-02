@@ -26,33 +26,30 @@ import os.path as path
 #%%
 # pre-processing: equivalent area (water-plane) of the TLP hull
 
-designs = {
-    "UN-basecase":{
-        "wt_file":          "M4W-UN-GA-DWG-002",
-        "overall_width":    48.5,
-        "side_length":      33.34
-    },
-    "UN-optimized":{
-        "wt_file":          "M4W-UN-OP-GA-DWG-003",
-        "overall_width":    45.5,
-        "side_length":      30.34
-    },
+# MADE4WIND designs
 
-    "CA-basecase":{
-        "wt_file":          "M4W-CA-GA-DWG-002",
-        "overall_width":    40.0,
-        "side_length":      24.84
-    },
-    "CA-optimized":{
-        "wt_file":          "M4W-CA-OP-GA-DWG-002",
-        "overall_width":    38.0,
-        "side_length":      22.84
-    }
-}
+designs = [
+    "UN-basecase",      # 0
+    "UN-optimized",     # 1
 
-analyse_design = "UN-optimized" # NOTE: USER DEFINED
+    "CA-basecase",      # 2
+    "CA-optimized"      # 3
+]
 
-props_of_design = designs[analyse_design]
+analyse_design = designs[ 1 ] # NOTE: USER DEFINED
+
+print(f"Analysing turbine: {analyse_design}")
+
+# -----
+all_designs_data_csv = pd.read_csv(
+    "M4W-WT-designs-data.csv"
+)
+props_of_design = dict(
+    zip(
+        all_designs_data_csv["data"],
+        all_designs_data_csv[analyse_design]
+    )
+)
 
 # ---- Calc. equivalent hull side length for same WPA
 overall_width = float( props_of_design["overall_width"] )
@@ -90,7 +87,7 @@ df = pd.read_csv( name_df )
 #%%
 # read YAML file into model
 # open the design YAML file and parse it into a dictionary for passing to raft
-flNm = props_of_design["wt_file"] # (old) 'M4W-base_case-TLPwamit-mooringGeo'
+flNm = props_of_design["raft_wt_file"] # (old) 'M4W-base_case-TLPwamit-mooringGeo'
 current_dir = os.path.dirname(os.path.abspath(__file__))
 flPath = path.join(current_dir, flNm + '.yaml')
 

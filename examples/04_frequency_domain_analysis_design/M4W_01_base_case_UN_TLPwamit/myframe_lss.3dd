@@ -43,7 +43,7 @@ pyFrame3dd auto-generated file
 1	# number of loaded nodes
 #.e      Fx       Fy     Fz      Mxx     Myy     Mzz
 #        N        N      N       N.m     N.m     N.m
-5	3694892.489697201	-20012.050093146347	54059.83000415264	80878609.6982238	-3636939.6793744387	14001541.825931221
+5	3773335.750523477	-15961.309226191399	50162.26164586528	80279070.87227497	-3024611.606865523	13847169.183092639
 0 # number of uniform loads
 #.e    Ux   Uy   Uz
 #      N/m  N/m  N/m
@@ -72,7 +72,7 @@ pyFrame3dd auto-generated file
 2                               # number of nodes with extra inertia
 #.n      Mass   Ixx      Iyy      Izz
 #        kg    kg.m^2   kg.m^2   kg.m^2
-5	277669.551289742	351963515.5781792	176112405.50208044	176112405.50208044
+5	278509.5770653818	351975683.1875506	176121582.8518222	176121582.8518222
 1	0.0	0.0	0.0	0.0
 
 0 # frame elements with extra mass
