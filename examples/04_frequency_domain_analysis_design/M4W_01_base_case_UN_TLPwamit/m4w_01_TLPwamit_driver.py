@@ -37,7 +37,7 @@ designs = [
     "CA-optimized"      # 3
 ]
 
-analyse_design = designs[ 1 ] # NOTE: USER DEFINED
+analyse_design = designs[ 0 ] # NOTE: USER DEFINED
 
 windio_yaml = "M4W-" + analyse_design + ".yaml"
 
@@ -56,9 +56,14 @@ fname_wt_input = os.path.join(run_dir, geo_input)
 
 # -- modelling
 if "UN" in analyse_design:
-    str_modelOpts = "modelOpts-UN.yaml"
-else:
-    str_modelOpts = "modelOpts-CA.yaml"
+    str_modelOpts = os.path.join(
+        run_dir, "..", "M4W_MODEL_OPTS-UN.yaml"
+    )
+    
+elif "CA" in analyse_design:
+    str_modelOpts = os.path.join(
+        run_dir, "..", "M4W_MODEL_OPTS-CA.yaml"
+    )
 
 fname_modeling_options = os.path.join(run_dir, str_modelOpts)
 
