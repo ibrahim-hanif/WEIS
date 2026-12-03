@@ -5,3 +5,4 @@ side_length,33.34,30.34,24.84,22.84
 tendon_diameter_m,0.51744,0.343,0.27474,0.30245
 tendon_csa_mm2,210284,92400,59285,71843
 raft_platform_hydroPath,M:/Vasudev_Gupta/Data/m4w_TLPhydro_UN/M4W_TLP_UN,M:/Vasudev_Gupta/Data/m4w_TLPhydro_UN_OP/WAMIT_5S,M:/Vasudev_Gupta/Data/m4w_TLPhydro_CA/M4W_TLP_CA,M:/Vasudev_Gupta/Data/m4w_TLPhydro_CA_OP/WAMIT_5S
+extreme_loads_path,"C:\\SIMA_NEW_M4W_loads\\UtsiraNord_Baseline\\governing_uls_hub_loads.csv","C:\\SIMA_NEW_M4W_loads\\UtsiraNord_Optimized\\governing_uls_hub_loads.csv","C:\\SIMA_NEW_M4W_loads\\Calabria_Baseline\\governing_uls_hub_loads.csv","C:\\SIMA_NEW_M4W_loads\\Calabria_Optimized\\governing_uls_hub_loads.csv"
