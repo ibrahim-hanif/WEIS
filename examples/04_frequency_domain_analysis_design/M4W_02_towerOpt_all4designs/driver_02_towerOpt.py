@@ -1,11 +1,9 @@
 #%%[markdown]
 #
-# PURPOSE: test `windIO` MADE4WIND turbines based on first `raft` models
+# PURPOSE: Tower optimization for all 4 MADE4WIND turbine design
 #
 # TODO:
-# 1. DONE: how to incl point_inertia (as in raft yaml)
-# 2. DONE: final weis geo yaml matching raft
-# 3. TODO: DLCs in the modeling options
+# 1. 
 
 #%%
 import os
@@ -15,6 +13,7 @@ from wisdem.inputs.validation import load_yaml
 import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
+import openmdao.api as om
 
 from Drive4Wind.post_processing.color_schemes import plot_rcParams_update, loc_clr_scheme_m4w, read_color_scheme
 clrs_m4w = read_color_scheme( loc_clr_scheme_m4w )
@@ -22,7 +21,7 @@ clrs_m4w = read_color_scheme( loc_clr_scheme_m4w )
 #%%
 TEST_RUN = False # will reduce the # and duration of simulations
 
-flag_GBO = False
+flag_GBO = False # if to perform gradient-based optimization
 
 wt_optim = False # True = optimized / False = basecase
 
@@ -37,7 +36,7 @@ designs = [
     "CA-optimized"      # 3
 ]
 
-analyse_design = designs[ 0 ] # NOTE: USER DEFINED
+analyse_design = designs[ 1 ] # NOTE: USER DEFINED
 
 print(f"Analysing turbine: {analyse_design}")
 
@@ -56,7 +55,7 @@ ref_yaml_fname = "ref"
 optim_yaml_folder = "outputs/" + analyse_design
 optim_yaml_fname = "optim"
 optim_yaml = os.path.join(
-    optim_yaml_folder, optim_yaml_fname, ".yaml"
+    optim_yaml_folder, optim_yaml_fname + ".yaml"
 )
 
 if wt_optim: geo_input = optim_yaml
@@ -80,10 +79,10 @@ fname_modeling_options = os.path.join(run_dir, str_modelOpts)
 # -- analysis
 if flag_GBO:
     fname_analysis_options = os.path.join(run_dir, "analysisOpt.yaml")
-    print(" ... running optimization ... ")
+    print(f" ... running optimization ('{optim_yaml_fname}') ... ")
 else:
     fname_analysis_options = os.path.join(run_dir, "analysisNOopt.yaml")
-    print(" ... running analysis ... ")
+    print(f" ... running analysis ('{ref_yaml_fname}') ... ")
 
 # overrides
 # -- all designs
@@ -117,7 +116,8 @@ override_modeling["General"]["potential_flow_modeling"]["bem_file_base"] = this_
 
 override_modeling["WISDEM"] = {}
 override_modeling["WISDEM"]["DriveSE"] = {}
-override_modeling["WISDEM"]["DriveSE"]["own_hub_loads"] = True
+own_hub_loads = override_modeling["WISDEM"]["DriveSE"][
+    "own_hub_loads"] = True
 
 # override_modeling["DLC_driver"] = {}
 # DLCs = override_modeling["DLC_driver"]["DLCs"] = [{}]
@@ -141,8 +141,19 @@ M_aero_hub = np.array(
     ).reshape(3,1)
 
 override_geometry = {}
-override_geometry['drivese.F_aero_hub'] = F_aero_hub
-override_geometry['drivese.M_aero_hub'] = M_aero_hub
+if own_hub_loads:
+    # F
+    if "optimized" not in analyse_design:
+        override_geometry["drivese.F_aero_hub"] = F_aero_hub
+    else: # TODO: better work around inshaAllah
+        override_geometry["drivese.F_aero_hub"] = override_geometry[
+            'wisdem.wt.wt_rna.drivese.lss.F_aero_hub'] = F_aero_hub
+    # M
+    if "optimized" not in analyse_design:
+        override_geometry["drivese.M_aero_hub"] = M_aero_hub
+    else:
+        override_geometry["drivese.M_aero_hub"] = override_geometry[
+            'wisdem.wt.wt_rna.drivese.lss.M_aero_hub'] = M_aero_hub
 
 #%%
 # run WEIS
@@ -160,10 +171,15 @@ wt_opt, modeling_options, opt_options = weis_main(
 # # Post-process
 #%%
 # directories
-folder_results = opt_options["general"]["folder_output"]
-fname_results = opt_options["general"]["fname_output"]
+folder_results = override_analysis["general"]["folder_output"]
+fname_results = override_analysis["general"]["fname_output"]
 csv_name = fname_results + ".csv"
 csv_file = os.path.join( run_dir, folder_results, csv_name )
+
+# N2
+loc_n2 = os.path.join(
+    os.path.join(run_dir,folder_results), "n2.html")
+om.n2(wt_opt, outfile=loc_n2, show_browser=True);
 
 # plt.rcParams.update( plot_rcParams_update )
 linewidth = 3
