@@ -278,4 +278,235 @@ if 0: #flag_save_plots:
     )
 
 # fig_TowerGeo
+
+# %%[markdown]
+# ## Compare all tower designs: geometries, mass, bending frequencies
+#%%
+
+from pathlib import Path
+from Drive4Wind.utilities.plot_tower_data import (
+    parse_bowt_data_from_yaml,
+)
+from wisdem.commonse.fileIO import var_df2dict
+
+def compare_tower_geometries_and_summarize(
+    ref_yaml,
+    ref_csv="ref.csv",
+    designs=None,
+    working_dir=None,
+):
+    """
+    Compare IEA15MW reference and optimized tower geometries,
+    tower mass, and bending frequencies.
+
+    Geometry:
+        - Uses IEA15MW reference z-coordinates for all designs.
+        - Diameter [m]
+        - Thickness [mm]
+
+    Structural properties:
+        - Tower mass [kg]
+        - Bending frequencies (FA, SS) [Hz]
+
+    Returns
+    -------
+    df_geometry : pandas.DataFrame
+        Comparative tower geometry table.
+
+    df_summary : pandas.DataFrame
+        Tower mass and bending frequency summary.
+    """
+    import ast
+
+    if designs is None:
+        designs = [
+            "UN-basecase",
+            "UN-optimized",
+            "CA-basecase",
+            "CA-optimized",
+        ]
+
+    if working_dir is None:
+        working_dir = Path.cwd()
+    else:
+        working_dir = Path(working_dir)
+
+    # --------------------------------------------------
+    # Helper: extract values from CSV
+    # --------------------------------------------------
+    def get_csv_value(df, variable):
+        """
+        Extract a variable from either:
+        - a CSV row indexed by variable name, or
+        - a CSV column named after the variable.
+        """
+        dct = var_df2dict(df)
+        value = dct[variable]
+
+        if isinstance(value, str):
+            try:
+                value = ast.literal_eval(value)
+            except (ValueError, SyntaxError):
+                value = float(value)
+
+        return np.asarray(value, dtype=float).squeeze()
+
+    # --------------------------------------------------
+    # Reference IEA15MW geometry
+    # --------------------------------------------------
+    z_ref, d_ref, t_ref = parse_bowt_data_from_yaml(
+        ref_yaml,
+        towerORmonopile="tower",
+    )
+
+    z_ref = np.asarray(z_ref)
+
+    geometries = {
+        "IEA15MW": {
+            "Diameter [m]": d_ref,
+            "Thickness [mm]": t_ref,
+        }
+    }
+
+    # --------------------------------------------------
+    # Reference CSV
+    # --------------------------------------------------
+    ref_csv = Path(ref_csv)
+
+    if not ref_csv.is_absolute():
+        ref_csv = working_dir / ref_csv
+
+    if not ref_csv.is_file():
+        raise FileNotFoundError(f"Could not find {ref_csv}")
+
+    df_ref_csv = pd.read_csv(ref_csv)#, index_col=0)
+
+    summary = {}
+
+    mass = get_csv_value(df_ref_csv, "towerse.tower_mass")
+    f1 = get_csv_value(df_ref_csv, "floatingse.f1")
+    f2 = get_csv_value(df_ref_csv, "floatingse.f2")
+
+    summary["IEA15MW"] = {
+        "Tower mass [kg]": float(mass),
+        "Bending frequencies (FA, SS) [Hz]": (float(f1), float(f2)),
+    }
+
+    # --------------------------------------------------
+    # Parse optimized designs
+    # --------------------------------------------------
+    for design in designs:
+
+        design_folder = working_dir / "outputs" / design
+
+        yaml_file = design_folder / "optim.yaml"
+        csv_file = design_folder / "optim.csv"
+
+        if not yaml_file.is_file():
+            raise FileNotFoundError(f"Could not find {yaml_file}")
+
+        if not csv_file.is_file():
+            raise FileNotFoundError(f"Could not find {csv_file}")
+
+        # Geometry
+        z, d, t = parse_bowt_data_from_yaml(
+            str(yaml_file),
+            towerORmonopile="tower",
+        )
+
+        # Ensure geometry arrays have the same number of nodes
+        if len(d) != len(z_ref) or len(t) != len(z_ref):
+            raise ValueError(
+                f"{design}: geometry array lengths do not match "
+                f"the IEA15MW reference ({len(z_ref)} nodes)."
+            )
+
+        # Verify that the node heights correspond TODO
+        # if not np.allclose(z, z_ref):
+        #     raise ValueError(
+        #         f"{design}: node heights differ from the IEA15MW reference."
+        #     )
+
+        geometries[design] = {
+            "Diameter [m]": d,
+            "Thickness [mm]": t,
+        }
+
+        # Structural properties
+        df_csv = pd.read_csv(csv_file)#, index_col=0)
+
+        mass = get_csv_value(df_csv, "towerse.tower_mass")
+        f1 = get_csv_value(df_csv, "floatingse.f1")
+        f2 = get_csv_value(df_csv, "floatingse.f2")
+
+        summary[design] = {
+            "Tower mass [kg]": float(mass),
+            "Bending frequencies (FA, SS) [Hz]": (
+                float(f1), float(f2)
+            ),
+        }
+
+    # --------------------------------------------------
+    # Geometry DataFrame
+    # --------------------------------------------------
+    data = {
+        ("Height [m]", ""): z_ref,
+    }
+
+    for design, geometry in geometries.items():
+        data[(design, "Diameter [m]")] = geometry["Diameter [m]"]
+        data[(design, "Thickness [mm]")] = geometry["Thickness [mm]"]
+
+    df_geometry = pd.DataFrame(data)
+    df_geometry.columns = pd.MultiIndex.from_tuples(
+        df_geometry.columns
+    )
+
+    # --------------------------------------------------
+    # Structural summary DataFrame
+    # --------------------------------------------------
+    df_summary = pd.DataFrame.from_dict(
+        summary,
+        orient="index",
+    )
+
+    df_summary.index.name = "Design"
+
+    return df_geometry, df_summary
+
+# %%
+
+ref_csv = f"outputs/{designs[0]}/ref.csv"
+
+df_tower_geometry, df_tower_summary = compare_tower_geometries_and_summarize(
+    ref_yaml=ref_yaml,
+    ref_csv=ref_csv,
+    designs=designs,
+    working_dir=run_dir,
+)
+
+#%%
+# post process
+
+print("\nTOWER GEOMETRY")
+print(df_tower_geometry.to_string(index=False))
+
+print("\nTOWER STRUCTURAL PROPERTIES")
+print(df_tower_summary.to_string())
+
+loc_compr_tower_xlsx = "outputs/tower_comparison.xlsx"
+
+# save
+if 0:
+    with pd.ExcelWriter(loc_compr_tower_xlsx) as writer:
+        df_tower_geometry.to_excel(
+            writer,
+            sheet_name="Tower Geometry",
+            index=True, # NOTE: Not yet implemented: writing to Excel with MultiIndex columns and no index ('index'=False).
+        )
+
+        df_tower_summary.to_excel(
+            writer,
+            sheet_name="Tower Properties",
+        )
 # %%
