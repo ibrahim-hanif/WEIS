@@ -700,7 +700,7 @@ fig_mb1, axs_mb1, F_mb1, M_mb1 = plot_bars_force_moment_loads(
 
     colors= clrs_compr_seqInt,
 
-    figsize=(17,7),
+    # figsize=(17,7),
     show_percent=True,
     percent_decimals=0,
     title="Main-Bearing 1 Loads Comparison"
@@ -718,7 +718,7 @@ fig_mb2, axs_mb2, F_mb2, M_mb2 = plot_bars_force_moment_loads(
 
     colors= clrs_compr_seqInt,
 
-    figsize=(17,7),
+    # figsize=(17,7),
     show_percent=True,
     percent_decimals=0,
     title="Main-Bearing 2 Loads Comparison"
@@ -771,7 +771,7 @@ fig, axs, F, M = plot_bars_force_moment_loads(
 
     colors= clrs_loads_TT_TB,
 
-    figsize=(14,7),
+    # figsize=(16,12),
     show_percent=True,
     percent_decimals=0,
     title="Tower-Top Loads Comparison"
@@ -803,7 +803,7 @@ fig, axs, F, M = plot_bars_force_moment_loads(
 
     colors= clrs_loads_TT_TB,
 
-    figsize=(14,7),
+    # figsize=(14,7),
     show_percent=True,
     percent_decimals=0,
     title="Tower-Base Loads Comparison"
