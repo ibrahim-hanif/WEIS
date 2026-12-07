@@ -1,6 +1,6 @@
 general:
     folder_output: outputs/DTandTower
-    fname_output: optim
+    fname_output: try2
 
 design_variables:
     drivetrain: # NOTE: Geared-drive
