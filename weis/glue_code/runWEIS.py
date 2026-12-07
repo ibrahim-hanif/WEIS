@@ -160,7 +160,10 @@ def run_weis(fname_wt_input, fname_modeling_options, fname_opt_options,
             if geometry_override is not None:
                 for key in geometry_override:
                     num_values = np.array(geometry_override[key]).size
-                    key_size = wt_opt[key].size
+                    wt_val = wt_opt[key] # ---- (v)
+                    if type(wt_val) is type(np.array(())):
+                        key_size = wt_val.size
+                    else: key_size = 1 # ----
                     idx_start = key_size - num_values
                     wt_opt[key][idx_start:] = geometry_override[key]
 
