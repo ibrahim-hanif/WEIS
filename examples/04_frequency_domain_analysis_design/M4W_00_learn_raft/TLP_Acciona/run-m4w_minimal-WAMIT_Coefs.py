@@ -22,6 +22,7 @@ import yaml
 import raft
 import os
 import os.path as path
+from wisdem.commonse.fileIO import var_df2dict
 
 #%%
 # pre-processing: equivalent area (water-plane) of the TLP hull
@@ -36,7 +37,7 @@ designs = [
     "CA-optimized"      # 3
 ]
 
-analyse_design = designs[ 1 ] # NOTE: USER DEFINED
+analyse_design = designs[ 0 ] # NOTE: USER DEFINED
 
 print(f"Analysing turbine: {analyse_design}")
 
@@ -91,11 +92,17 @@ flNm = props_of_design["raft_wt_file"] # (old) 'M4W-base_case-TLPwamit-mooringGe
 current_dir = os.path.dirname(os.path.abspath(__file__))
 flPath = path.join(current_dir, flNm + '.yaml')
 
+# -- weis run paths
+weisDesignPath = os.path.join(
+    current_dir,"..","..","M4W_01_base_case_UN_TLPwamit",
+    "outputs", analyse_design
+)
+
 if flag_weis_wt:
-    flPath = os.path.join(
-        current_dir,"..","..","M4W_01_base_case_UN_TLPwamit","outputs",
-        analyse_design,"raft_designs","raft_design_0.yaml"
-    )
+    # - raft wt yaml file
+    flPath = os.path.join(weisDesignPath,"raft_designs","raft_design_0.yaml")
+    # - weis output csv file
+    weisCsvPath = os.path.join(weisDesignPath, "output.csv")
 
 with open(flPath) as file:
     design = yaml.load(file, Loader=yaml.FullLoader)
@@ -181,8 +188,16 @@ print("\n Eigen-solutions are: \n", model.results['eigen'])
 freq_eigen = model.results['eigen']['frequencies']
 modes_eigen = model.results['eigen']['modes']
 naturalPeriods = 1 / freq_eigen
+
 if flag_flex_tower: # sort naturalPeriods according to the indices [1,0,5,3,4,2]
     naturalPeriods = naturalPeriods[[1,0,5,3,4,2]]
+
+if flag_weis_wt:
+    weisCsvDict =  var_df2dict(pd.read_csv(weisCsvPath))
+    rollNPweis = eval(weisCsvDict["floatingse.roll_period"])
+    pitchNPweis = eval(weisCsvDict["floatingse.pitch_period"])
+    naturalPeriods[3:5] = [rollNPweis, pitchNPweis]
+
 print("\n Natural periods:\n", naturalPeriods)
 
 # If any mode:
